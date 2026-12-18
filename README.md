@@ -26,6 +26,10 @@ Quiz is the main screen. Each round is 10 photos, with four choices. After you t
 
 Flip is a card deck. Tap a photo to see the names, then go to the next card.
 
+List shows all 78 items side by side, grouped by produce type (such as fruits, lettuce, herbs, and mushrooms), with search across English and Khmer names.
+
+Groups and known items let you filter Quiz, Flip, and List to one produce group or only the items you still need to learn. Mark individual items or whole groups as known (saved locally in your browser) to focus on unfamiliar produce.
+
 Where a Khmer name could not be checked in a dictionary, Wikipedia, or a named glossary, the card says "Khmer name not verified" instead of guessing.
 
 Photo credits lists the Wikimedia Commons file, the photographer, and the licence for every picture. The Khmer typeface is Noto Sans Khmer (SIL Open Font License, see `fonts/OFL.txt`).

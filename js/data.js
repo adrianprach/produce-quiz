@@ -1,8 +1,21 @@
 /* Produce quiz deck. Khmer is included only when a dictionary, Wikipedia,
    or a named glossary attests it. Null means the Khmer name was not verified. */
+window.CATEGORIES = [
+  { id: "fruits", label: "Fruits" },
+  { id: "lettuce", label: "Lettuce & salad" },
+  { id: "herbs", label: "Herbs & garnish" },
+  { id: "mushrooms", label: "Mushrooms" },
+  { id: "onions", label: "Onions & garlic" },
+  { id: "greens", label: "Cabbage & greens" },
+  { id: "tomato-chilli", label: "Tomato, capsicum & chilli" },
+  { id: "beans-cucumbers", label: "Beans, cucumbers & veg" },
+  { id: "roots", label: "Roots, potato & pumpkin" }
+];
+
 window.ITEMS = [
   {
     "id": "hass-avocado",
+    "group": "fruits",
     "en": "Avocado, Hass",
     "km": "ផ្លែប៊័រ",
     "also": "អាវ៉ូកាត៍",
@@ -19,6 +32,7 @@ window.ITEMS = [
   },
   {
     "id": "lemon",
+    "group": "fruits",
     "en": "Lemon",
     "km": "ក្រូចឆ្មាបារាំង",
     "also": "ក្រូចឆ្មារ",
@@ -35,6 +49,7 @@ window.ITEMS = [
   },
   {
     "id": "lime",
+    "group": "fruits",
     "en": "Lime",
     "km": "ក្រូចឆ្មារ",
     "also": null,
@@ -51,6 +66,7 @@ window.ITEMS = [
   },
   {
     "id": "cucumber-continental",
+    "group": "beans-cucumbers",
     "en": "Cucumber, continental",
     "km": "ត្រសក់",
     "also": null,
@@ -67,6 +83,7 @@ window.ITEMS = [
   },
   {
     "id": "cucumber-lebanese",
+    "group": "beans-cucumbers",
     "en": "Cucumber, Lebanese",
     "km": "ត្រសក់",
     "also": null,
@@ -83,6 +100,7 @@ window.ITEMS = [
   },
   {
     "id": "edible-flowers",
+    "group": "herbs",
     "en": "Edible flowers",
     "km": null,
     "also": null,
@@ -99,6 +117,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-coral",
+    "group": "lettuce",
     "en": "Lettuce, coral green",
     "km": "សាឡាត់",
     "also": null,
@@ -115,6 +134,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-iceberg",
+    "group": "lettuce",
     "en": "Lettuce, iceberg",
     "km": "សាឡាត់",
     "also": null,
@@ -131,6 +151,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-cos",
+    "group": "lettuce",
     "en": "Lettuce, cos",
     "km": "សាឡាត់",
     "also": null,
@@ -147,6 +168,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-oak",
+    "group": "lettuce",
     "en": "Lettuce, oak green",
     "km": "សាឡាត់",
     "also": null,
@@ -163,6 +185,7 @@ window.ITEMS = [
   },
   {
     "id": "daikon",
+    "group": "roots",
     "en": "Daikon",
     "km": "ឆៃថាវ",
     "also": null,
@@ -179,6 +202,7 @@ window.ITEMS = [
   },
   {
     "id": "snow-pea-sprouts",
+    "group": "beans-cucumbers",
     "en": "Snow pea sprouts",
     "km": null,
     "also": null,
@@ -195,6 +219,7 @@ window.ITEMS = [
   },
   {
     "id": "carrot",
+    "group": "roots",
     "en": "Carrot",
     "km": "ការ៉ុត",
     "also": null,
@@ -211,6 +236,7 @@ window.ITEMS = [
   },
   {
     "id": "salad-mix",
+    "group": "lettuce",
     "en": "Salad mix",
     "km": null,
     "also": null,
@@ -227,6 +253,7 @@ window.ITEMS = [
   },
   {
     "id": "pumpkin-kent",
+    "group": "roots",
     "en": "Pumpkin, Jap / Kent",
     "km": "ល្ពៅ",
     "also": null,
@@ -243,6 +270,7 @@ window.ITEMS = [
   },
   {
     "id": "banana",
+    "group": "fruits",
     "en": "Banana",
     "km": "ចេក",
     "also": null,
@@ -259,6 +287,7 @@ window.ITEMS = [
   },
   {
     "id": "tomato-medium",
+    "group": "tomato-chilli",
     "en": "Tomato, medium",
     "km": "ប៉េងប៉ោះ",
     "also": null,
@@ -275,6 +304,7 @@ window.ITEMS = [
   },
   {
     "id": "tomato-cherry",
+    "group": "tomato-chilli",
     "en": "Tomato, cherry",
     "km": "ប៉េងប៉ោះ",
     "also": null,
@@ -291,6 +321,7 @@ window.ITEMS = [
   },
   {
     "id": "mushroom-button",
+    "group": "mushrooms",
     "en": "Button mushroom",
     "km": "ផ្សិត",
     "also": null,
@@ -307,6 +338,7 @@ window.ITEMS = [
   },
   {
     "id": "mushroom-sliced",
+    "group": "mushrooms",
     "en": "Sliced button mushroom",
     "km": "ផ្សិត",
     "also": null,
@@ -323,6 +355,7 @@ window.ITEMS = [
   },
   {
     "id": "baby-spinach",
+    "group": "lettuce",
     "en": "Baby spinach",
     "km": "ស្ពៃអេពីណា",
     "also": null,
@@ -339,6 +372,7 @@ window.ITEMS = [
   },
   {
     "id": "sweet-basil",
+    "group": "herbs",
     "en": "Sweet basil",
     "km": null,
     "also": null,
@@ -355,6 +389,7 @@ window.ITEMS = [
   },
   {
     "id": "thai-basil",
+    "group": "herbs",
     "en": "Thai basil",
     "km": "ជីរនាងវង",
     "also": null,
@@ -371,6 +406,7 @@ window.ITEMS = [
   },
   {
     "id": "potato",
+    "group": "roots",
     "en": "Potato",
     "km": "ដំឡូងបារាំង",
     "also": null,
@@ -387,6 +423,7 @@ window.ITEMS = [
   },
   {
     "id": "kiwifruit",
+    "group": "fruits",
     "en": "Kiwifruit",
     "km": "គីវី",
     "also": null,
@@ -403,6 +440,7 @@ window.ITEMS = [
   },
   {
     "id": "onion-red",
+    "group": "onions",
     "en": "Red onion",
     "km": "ខ្ទឹមបារាំង",
     "also": null,
@@ -419,6 +457,7 @@ window.ITEMS = [
   },
   {
     "id": "onion-brown",
+    "group": "onions",
     "en": "Brown onion",
     "km": "ខ្ទឹមបារាំង",
     "also": null,
@@ -435,6 +474,7 @@ window.ITEMS = [
   },
   {
     "id": "blueberry",
+    "group": "fruits",
     "en": "Blueberry",
     "km": null,
     "also": null,
@@ -451,6 +491,7 @@ window.ITEMS = [
   },
   {
     "id": "strawberry",
+    "group": "fruits",
     "en": "Strawberry",
     "km": "ស្ត្រប៊ឺរី",
     "also": null,
@@ -467,6 +508,7 @@ window.ITEMS = [
   },
   {
     "id": "cabbage-green",
+    "group": "greens",
     "en": "Green cabbage",
     "km": "ស្ពៃក្ដោប",
     "also": null,
@@ -483,6 +525,7 @@ window.ITEMS = [
   },
   {
     "id": "capsicum-red",
+    "group": "tomato-chilli",
     "en": "Red capsicum",
     "km": "ម្ទេសប្លោក",
     "also": null,
@@ -499,6 +542,7 @@ window.ITEMS = [
   },
   {
     "id": "pineapple",
+    "group": "fruits",
     "en": "Pineapple",
     "km": "ម្នាស់",
     "also": null,
@@ -515,6 +559,7 @@ window.ITEMS = [
   },
   {
     "id": "apple-granny",
+    "group": "fruits",
     "en": "Apple, Granny Smith",
     "km": "ប៉ោម",
     "also": null,
@@ -531,6 +576,7 @@ window.ITEMS = [
   },
   {
     "id": "coriander",
+    "group": "herbs",
     "en": "Coriander",
     "km": "វ៉ាន់ស៊ុយ",
     "also": null,
@@ -547,6 +593,7 @@ window.ITEMS = [
   },
   {
     "id": "papaya-green",
+    "group": "fruits",
     "en": "Green papaya",
     "km": "ល្ហុង",
     "also": null,
@@ -563,6 +610,7 @@ window.ITEMS = [
   },
   {
     "id": "snake-beans",
+    "group": "beans-cucumbers",
     "en": "Snake beans",
     "km": "សណ្ដែកកួរ",
     "also": null,
@@ -579,6 +627,7 @@ window.ITEMS = [
   },
   {
     "id": "spring-onion",
+    "group": "onions",
     "en": "Spring onion",
     "km": "ស្លឹកខ្ទឹម",
     "also": null,
@@ -595,6 +644,7 @@ window.ITEMS = [
   },
   {
     "id": "gai-lan",
+    "group": "greens",
     "en": "Gai lan",
     "km": "ខាត់ណា",
     "also": null,
@@ -611,6 +661,7 @@ window.ITEMS = [
   },
   {
     "id": "enoki",
+    "group": "mushrooms",
     "en": "Enoki",
     "km": "ផ្សិតម្ជុល",
     "also": null,
@@ -627,6 +678,7 @@ window.ITEMS = [
   },
   {
     "id": "asparagus",
+    "group": "beans-cucumbers",
     "en": "Asparagus",
     "km": null,
     "also": null,
@@ -643,6 +695,7 @@ window.ITEMS = [
   },
   {
     "id": "micro-herbs",
+    "group": "herbs",
     "en": "Micro mixed herbs",
     "km": null,
     "also": null,
@@ -659,6 +712,7 @@ window.ITEMS = [
   },
   {
     "id": "shiitake",
+    "group": "mushrooms",
     "en": "Shiitake",
     "km": "ផ្សិត",
     "also": null,
@@ -675,6 +729,7 @@ window.ITEMS = [
   },
   {
     "id": "dill",
+    "group": "herbs",
     "en": "Dill",
     "km": null,
     "also": null,
@@ -691,6 +746,7 @@ window.ITEMS = [
   },
   {
     "id": "wild-rocket",
+    "group": "lettuce",
     "en": "Wild rocket",
     "km": null,
     "also": null,
@@ -707,6 +763,7 @@ window.ITEMS = [
   },
   {
     "id": "broccolini",
+    "group": "greens",
     "en": "Broccolini",
     "km": null,
     "also": null,
@@ -723,6 +780,7 @@ window.ITEMS = [
   },
   {
     "id": "onion-white",
+    "group": "onions",
     "en": "White onion",
     "km": "ខ្ទឹមបារាំង",
     "also": null,
@@ -739,6 +797,7 @@ window.ITEMS = [
   },
   {
     "id": "cauliflower",
+    "group": "greens",
     "en": "Cauliflower",
     "km": "ផ្កាខាត់ណា",
     "also": null,
@@ -755,6 +814,7 @@ window.ITEMS = [
   },
   {
     "id": "parsley-curly",
+    "group": "herbs",
     "en": "Curly parsley",
     "km": null,
     "also": null,
@@ -771,6 +831,7 @@ window.ITEMS = [
   },
   {
     "id": "passionfruit",
+    "group": "fruits",
     "en": "Passionfruit",
     "km": "ក្រូចទ្រើង",
     "also": "ក្រូចវល្លិ",
@@ -787,6 +848,7 @@ window.ITEMS = [
   },
   {
     "id": "cherries",
+    "group": "fruits",
     "en": "Cherries",
     "km": "សឺរី",
     "also": null,
@@ -803,6 +865,7 @@ window.ITEMS = [
   },
   {
     "id": "beans-stringless",
+    "group": "beans-cucumbers",
     "en": "Stringless beans",
     "km": null,
     "also": null,
@@ -819,6 +882,7 @@ window.ITEMS = [
   },
   {
     "id": "celery",
+    "group": "beans-cucumbers",
     "en": "Celery",
     "km": "ជីរតាំងឱ",
     "also": null,
@@ -835,6 +899,7 @@ window.ITEMS = [
   },
   {
     "id": "leek",
+    "group": "onions",
     "en": "Leek",
     "km": null,
     "also": null,
@@ -851,6 +916,7 @@ window.ITEMS = [
   },
   {
     "id": "orange",
+    "group": "fruits",
     "en": "Orange",
     "km": "ក្រូច",
     "also": null,
@@ -867,6 +933,7 @@ window.ITEMS = [
   },
   {
     "id": "potato-red",
+    "group": "roots",
     "en": "Red potato",
     "km": "ដំឡូងបារាំង",
     "also": null,
@@ -883,6 +950,7 @@ window.ITEMS = [
   },
   {
     "id": "shimeji-brown",
+    "group": "mushrooms",
     "en": "Shimeji, brown",
     "km": "ផ្សិត",
     "also": null,
@@ -899,6 +967,7 @@ window.ITEMS = [
   },
   {
     "id": "shimeji-white",
+    "group": "mushrooms",
     "en": "Shimeji, white",
     "km": "ផ្សិត",
     "also": null,
@@ -915,6 +984,7 @@ window.ITEMS = [
   },
   {
     "id": "king-oyster",
+    "group": "mushrooms",
     "en": "King oyster mushroom",
     "km": "ផ្សិតភ្លៅមាន់",
     "also": null,
@@ -931,6 +1001,7 @@ window.ITEMS = [
   },
   {
     "id": "basil-living",
+    "group": "herbs",
     "en": "Living basil",
     "km": null,
     "also": null,
@@ -947,6 +1018,7 @@ window.ITEMS = [
   },
   {
     "id": "garlic-peeled",
+    "group": "onions",
     "en": "Peeled garlic",
     "km": "ខ្ទឹមស",
     "also": null,
@@ -963,6 +1035,7 @@ window.ITEMS = [
   },
   {
     "id": "rosemary",
+    "group": "herbs",
     "en": "Rosemary",
     "km": null,
     "also": null,
@@ -979,6 +1052,7 @@ window.ITEMS = [
   },
   {
     "id": "sage",
+    "group": "herbs",
     "en": "Sage",
     "km": null,
     "also": null,
@@ -995,6 +1069,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-baby-cos",
+    "group": "lettuce",
     "en": "Baby cos lettuce",
     "km": "សាឡាត់",
     "also": null,
@@ -1011,6 +1086,7 @@ window.ITEMS = [
   },
   {
     "id": "capsicum-green",
+    "group": "tomato-chilli",
     "en": "Green capsicum",
     "km": "ម្ទេសប្លោក",
     "also": null,
@@ -1027,6 +1103,7 @@ window.ITEMS = [
   },
   {
     "id": "capsicum-yellow",
+    "group": "tomato-chilli",
     "en": "Yellow capsicum",
     "km": "ម្ទេសប្លោក",
     "also": null,
@@ -1043,6 +1120,7 @@ window.ITEMS = [
   },
   {
     "id": "bean-sprouts",
+    "group": "beans-cucumbers",
     "en": "Bean sprouts",
     "km": "សណ្ដែកបណ្ដុះ",
     "also": null,
@@ -1059,6 +1137,7 @@ window.ITEMS = [
   },
   {
     "id": "lettuce-coral-red",
+    "group": "lettuce",
     "en": "Red coral lettuce",
     "km": "សាឡាត់",
     "also": null,
@@ -1075,6 +1154,7 @@ window.ITEMS = [
   },
   {
     "id": "mint",
+    "group": "herbs",
     "en": "Mint",
     "km": null,
     "also": null,
@@ -1091,6 +1171,7 @@ window.ITEMS = [
   },
   {
     "id": "zucchini",
+    "group": "beans-cucumbers",
     "en": "Green zucchini",
     "km": null,
     "also": null,
@@ -1107,6 +1188,7 @@ window.ITEMS = [
   },
   {
     "id": "bok-choy",
+    "group": "greens",
     "en": "Bok choy",
     "km": "ស្ពៃតឿ",
     "also": null,
@@ -1123,6 +1205,7 @@ window.ITEMS = [
   },
   {
     "id": "garlic-chives",
+    "group": "onions",
     "en": "Garlic chives",
     "km": "គូឆាយ",
     "also": null,
@@ -1139,6 +1222,7 @@ window.ITEMS = [
   },
   {
     "id": "sweet-corn",
+    "group": "beans-cucumbers",
     "en": "Sweet corn",
     "km": "ពោត",
     "also": null,
@@ -1155,6 +1239,7 @@ window.ITEMS = [
   },
   {
     "id": "kang-kong",
+    "group": "greens",
     "en": "Kang kong",
     "km": "ត្រកួន",
     "also": null,
@@ -1171,6 +1256,7 @@ window.ITEMS = [
   },
   {
     "id": "chilli-birds",
+    "group": "tomato-chilli",
     "en": "Bird's eye chillies",
     "km": "ម្ទេស",
     "also": null,
@@ -1187,6 +1273,7 @@ window.ITEMS = [
   },
   {
     "id": "chilli-long",
+    "group": "tomato-chilli",
     "en": "Long red chillies",
     "km": "ម្ទេស",
     "also": null,
@@ -1203,6 +1290,7 @@ window.ITEMS = [
   },
   {
     "id": "galangal",
+    "group": "roots",
     "en": "Galangal",
     "km": "រំដេង",
     "also": null,
@@ -1219,6 +1307,7 @@ window.ITEMS = [
   },
   {
     "id": "cabbage-savoy",
+    "group": "greens",
     "en": "Savoy cabbage",
     "km": "ស្ពៃក្ដោប",
     "also": null,
@@ -1235,6 +1324,7 @@ window.ITEMS = [
   },
   {
     "id": "mushroom-pearl",
+    "group": "mushrooms",
     "en": "Pearl mushrooms",
     "km": "ផ្សិត",
     "also": null,
